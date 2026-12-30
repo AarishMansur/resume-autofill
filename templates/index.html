@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Autofill</title>
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="max-w-xl mx-auto p-6">
+  <h1 class="text-2xl font-bold">Apply with your resume</h1>
+  <p class="mb-4 text-sm">Your resume text is sent to Google's Gemini API for autofill. Demo only.</p>
+
+  <form hx-post="/parse" hx-encoding="multipart/form-data" hx-include="#application"
+        hx-target="#application" hx-swap="outerHTML" hx-indicator="#loading"
+        hx-disabled-elt="find button" class="mb-4 p-4 border rounded">
+    <input type="file" name="resume" accept=".pdf" required>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50">Autofill</button>
+    <span id="loading" class="htmx-indicator">Reading your resume...</span>
+  </form>
+
+  <div id="status" class="mb-4"></div>
+  {% include "form.html" %}
+</body>
+</html>
