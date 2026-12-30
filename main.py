@@ -5,6 +5,7 @@ from google import genai
 from pydantic import BaseModel
 from pypdf import PdfReader
 from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
 
@@ -81,9 +82,9 @@ def home(request:Request):
         request,"index.html",{"fields":FIELDS,"values":{},"filled":[]}
     )
 
-@app.get("/parse")
+@app.post("/parse")
 async def parse(request:Request):
-    form = await request.form
+    form = await request.form()
     file = form.get("resume")
     if not file or not file.filename.lower().endswith(".pdf"):
         return error("Please choose a PDF file")

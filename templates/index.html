@@ -11,7 +11,7 @@
   <h1 class="text-2xl font-bold">Apply with your resume</h1>
   <p class="mb-4 text-sm">Your resume text is sent to Google's Gemini API for autofill. Demo only.</p>
 
-  <form hx-post="/parse" hx-encoding="multipart/form-data" hx-include="#application"
+  <form hx-post="/parse" hx-encoding="multipart/form-data"
         hx-target="#application" hx-swap="outerHTML" hx-indicator="#loading"
         hx-disabled-elt="find button" class="mb-4 p-4 border rounded">
     <input type="file" name="resume" accept=".pdf" required>
