@@ -1,0 +1,23 @@
+<form id="application" hx-post="/submit" hx-swap="outerHTML" class="space-y-3">
+  {% for name, label, type, required in fields %}
+  <label class="block">
+    <span>{{ label }}{% if required %} *{% endif %}</span>
+    <input type="{{ type }}" name="{{ name }}" value="{{ values.get(name, '') }}"
+           {% if required %}required{% endif %}
+           class="w-full border rounded p-2 {% if name in filled %}bg-yellow-100 text-black{% endif %}">
+  </label>
+  {% if name == "phone" %}
+  <button type="button" class="text-sm underline"
+          onclick="this.form.whatsapp.value = this.form.phone.value">
+    Use phone number for WhatsApp
+  </button>
+  {% endif %}
+  {% endfor %}
+  <button class="bg-black text-white px-4 py-2 rounded">Submit</button>
+</form>
+
+{% if parsed %}
+<div id="status" hx-swap-oob="true" class="mb-4">
+  Filled {{ filled|length }} fields. Please check the highlighted ones.
+</div>
+{% endif %}
